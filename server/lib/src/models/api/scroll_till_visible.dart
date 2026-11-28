@@ -1,5 +1,5 @@
-import 'package:appium_flutter_server/src/models/api/find_element.dart';
-import 'package:appium_flutter_server/src/utils/json_serialization.dart';
+import 'package:arcus_flutter_server/src/models/api/find_element.dart';
+import 'package:arcus_flutter_server/src/utils/json_serialization.dart';
 import 'package:flutter/rendering.dart';
 
 const AxisDirectionEnumMap = {

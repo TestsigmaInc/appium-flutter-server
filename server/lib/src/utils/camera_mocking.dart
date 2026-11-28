@@ -2,9 +2,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:appium_flutter_server/src/driver.dart';
-import 'package:appium_flutter_server/src/logger.dart';
-import 'package:appium_flutter_server/src/utils/test_utils.dart';
+import 'package:arcus_flutter_server/src/driver.dart';
+import 'package:arcus_flutter_server/src/logger.dart';
+import 'package:arcus_flutter_server/src/utils/test_utils.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';

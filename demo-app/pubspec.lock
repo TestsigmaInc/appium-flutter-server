@@ -9,7 +9,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.0.3"
-  appium_flutter_server:
+  arcus_flutter_server:
     dependency: "direct dev"
     description:
       path: "../server"

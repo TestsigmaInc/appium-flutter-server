@@ -1,4 +1,4 @@
-import 'package:appium_flutter_server/src/utils/test_utils.dart';
+import 'package:arcus_flutter_server/src/utils/test_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FlutterElement {

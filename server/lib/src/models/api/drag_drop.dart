@@ -1,4 +1,4 @@
-import 'package:appium_flutter_server/src/models/api/element.dart';
+import 'package:arcus_flutter_server/src/models/api/element.dart';
 
 class DragAndDropModel {
   ElementModel source;

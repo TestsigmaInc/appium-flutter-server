@@ -1,38 +1,38 @@
 import 'dart:io';
 
-import 'package:appium_flutter_server/src/handler/activate_inject_image.dart';
-import 'package:appium_flutter_server/src/handler/click.dart';
-import 'package:appium_flutter_server/src/handler/double_click.dart';
-import 'package:appium_flutter_server/src/handler/delete_session.dart';
-import 'package:appium_flutter_server/src/handler/find_element.dart';
-import 'package:appium_flutter_server/src/handler/find_elements.dart';
-import 'package:appium_flutter_server/src/handler/gesture/double_click.dart'
+import 'package:arcus_flutter_server/src/handler/activate_inject_image.dart';
+import 'package:arcus_flutter_server/src/handler/click.dart';
+import 'package:arcus_flutter_server/src/handler/double_click.dart';
+import 'package:arcus_flutter_server/src/handler/delete_session.dart';
+import 'package:arcus_flutter_server/src/handler/find_element.dart';
+import 'package:arcus_flutter_server/src/handler/find_elements.dart';
+import 'package:arcus_flutter_server/src/handler/gesture/double_click.dart'
     as gesture_double_click;
-import 'package:appium_flutter_server/src/handler/gesture/scroll_till_visible.dart';
-import 'package:appium_flutter_server/src/handler/get_attribute.dart';
-import 'package:appium_flutter_server/src/handler/get_name.dart';
-import 'package:appium_flutter_server/src/handler/get_rect.dart';
-import 'package:appium_flutter_server/src/handler/render_tree.dart';
-import 'package:appium_flutter_server/src/handler/get_size.dart';
-import 'package:appium_flutter_server/src/handler/get_text.dart';
-import 'package:appium_flutter_server/src/handler/new_session.dart';
-import 'package:appium_flutter_server/src/handler/pageback.dart';
-import 'package:appium_flutter_server/src/handler/request/request_handler.dart';
-import 'package:appium_flutter_server/src/handler/sample/screenshot.dart';
-import 'package:appium_flutter_server/src/handler/sample/tap_handler.dart';
-import 'package:appium_flutter_server/src/handler/set_text.dart';
-import 'package:appium_flutter_server/src/handler/status.dart';
-import 'package:appium_flutter_server/src/handler/wait/wait_for_absent.dart';
-import 'package:appium_flutter_server/src/handler/wait/wait_for_visible.dart';
-import 'package:appium_flutter_server/src/logger.dart';
+import 'package:arcus_flutter_server/src/handler/gesture/scroll_till_visible.dart';
+import 'package:arcus_flutter_server/src/handler/get_attribute.dart';
+import 'package:arcus_flutter_server/src/handler/get_name.dart';
+import 'package:arcus_flutter_server/src/handler/get_rect.dart';
+import 'package:arcus_flutter_server/src/handler/render_tree.dart';
+import 'package:arcus_flutter_server/src/handler/get_size.dart';
+import 'package:arcus_flutter_server/src/handler/get_text.dart';
+import 'package:arcus_flutter_server/src/handler/new_session.dart';
+import 'package:arcus_flutter_server/src/handler/pageback.dart';
+import 'package:arcus_flutter_server/src/handler/request/request_handler.dart';
+import 'package:arcus_flutter_server/src/handler/sample/screenshot.dart';
+import 'package:arcus_flutter_server/src/handler/sample/tap_handler.dart';
+import 'package:arcus_flutter_server/src/handler/set_text.dart';
+import 'package:arcus_flutter_server/src/handler/status.dart';
+import 'package:arcus_flutter_server/src/handler/wait/wait_for_absent.dart';
+import 'package:arcus_flutter_server/src/handler/wait/wait_for_visible.dart';
+import 'package:arcus_flutter_server/src/logger.dart';
 // ----- TESTSIGMA CHANGES START -----
-import 'package:appium_flutter_server/src/ts_recorder/about/about_handler.dart';
-import 'package:appium_flutter_server/src/ts_recorder/page_source/page_source_handler.dart';
+import 'package:arcus_flutter_server/src/ts_recorder/about/about_handler.dart';
+import 'package:arcus_flutter_server/src/ts_recorder/page_source/page_source_handler.dart';
 // ----- TESTSIGMA CHANGES END -----
 import 'package:shelf_plus/shelf_plus.dart' as shelf_plus;
 import 'package:device_info_plus/device_info_plus.dart';
 
-import 'package:appium_flutter_server/src/handler/clear.dart';
+import 'package:arcus_flutter_server/src/handler/clear.dart';
 
 import 'handler/gesture/drag_drop.dart';
 import 'handler/inject_image.dart';

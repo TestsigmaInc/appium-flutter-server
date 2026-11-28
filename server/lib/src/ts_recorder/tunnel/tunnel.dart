@@ -1,9 +1,9 @@
 // ----- TESTSIGMA CHANGES START -----
 import 'dart:convert';
 
-import 'package:appium_flutter_server/src/models/api/appium_response.dart';
-import 'package:appium_flutter_server/src/ts_recorder/about/about_handler.dart';
-import 'package:appium_flutter_server/src/ts_recorder/page_source/page_source_handler.dart';
+import 'package:arcus_flutter_server/src/models/api/appium_response.dart';
+import 'package:arcus_flutter_server/src/ts_recorder/about/about_handler.dart';
+import 'package:arcus_flutter_server/src/ts_recorder/page_source/page_source_handler.dart';
 
 // The recorder routes inside the stock render_tree command. A cloud lab forwards only stock commands.
 class TsRecorderTunnel {

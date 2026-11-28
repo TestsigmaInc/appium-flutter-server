@@ -91,25 +91,30 @@ What that means for Flutter:
 
 ## 5. Distribution: 
 
-**Decision: keep the Dart package name `appium_flutter_server`, and ship it from Testsigma's git
-repository.**
+**Decision (revised 2026-11): publish to pub.dev as `arcus_flutter_server`.**
 
 ```yaml
 # customer pubspec.yaml
 dev_dependencies:
-  appium_flutter_server:
-    git:
-      url: https://github.com/TestsigmaInc/appium-flutter-server
-      path: server
-      ref: v0.0.34-ts.1        # always a tag, never a branch
+  arcus_flutter_server: ^0.0.35
+```
+
+```dart
+// customer integration_test/appium_test.dart
+import 'package:arcus_flutter_server/arcus_flutter_server.dart';
 ```
 
 Why this choice:
 
-- The customer's `integration_test/appium_test.dart` does **not** change.
-- No rename means we don't touch the 226 internal `package:appium_flutter_server/...` imports across
-  50 files, which would be a large, conflict-prone diff.
-- Merging upstream releases stays cheap.
+- Customers get a normal versioned pub.dev dependency instead of a git ref.
+- The upstream code is MIT-licensed. Our fork keeps the upstream copyright notice and drops "Appium" from the package name.
+
+Trade-offs we accept:
+
+- Customers change one import line when they migrate from `appium_flutter_server`.
+- Every internal `package:` import was renamed, so upstream merges will conflict more on import blocks.
+
+Releases are published by `.github/workflows/publish.yml` when a `vX.Y.Z` tag is pushed.
 
 ---
 

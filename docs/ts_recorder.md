@@ -8,16 +8,18 @@ Design: see `docs/recorder_rfc.md`.
 
 ## 1. Install
 
-Customer adds our package in place of the stock `appium_flutter_server`. The package name does not change, so `integration_test/appium_test.dart` does not change.
+Customer replaces the stock `appium_flutter_server` with our pub.dev package:
 
 ```yaml
 # customer pubspec.yaml
 dev_dependencies:
-  appium_flutter_server:
-    git:
-      url: https://github.com/TestsigmaInc/appium-flutter-server
-      path: server
-      ref: v0.0.35+ts.1        # always a tag, never a branch
+  arcus_flutter_server: ^0.0.35
+```
+
+and updates the import in `integration_test/appium_test.dart`:
+
+```dart
+import 'package:arcus_flutter_server/arcus_flutter_server.dart';
 ```
 
 ---

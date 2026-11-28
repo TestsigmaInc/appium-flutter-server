@@ -1,72 +1,51 @@
+name: Publish arcus_flutter_server to pub.dev
+
+# Push a tag like v0.1.0 (must equal `version:` in server/pubspec.yaml) to publish.
+#
+# One-time setup on pub.dev (after the first manual `dart pub publish` from server/):
+#   pub.dev/packages/arcus_flutter_server/admin -> Automated publishing -> Enable publishing from GitHub Actions
+#   Repository: TestsigmaInc/appium-flutter-server    Tag pattern: v{{version}}
+# Auth is via GitHub OIDC, so no secrets are stored in this repo.
+
 on:
   push:
     tags:
-      - '[0-9]+.[0-9]+.[0-9]+*' # tag pattern on pub.dev: 'v{{version}'
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
 
-name: Publish to pub.dev
 jobs:
-  build:
-    uses: ./.github/workflows/main.yml  # use the callable tests job to run tests
   publish:
-    needs: [ build ]
+    runs-on: ubuntu-latest
+    environment: pub.dev
     permissions:
-      id-token: write # Required for authentication using OIDC
-      contents: write
-      pull-requests: write
-      repository-projects: write
+      id-token: write # OIDC token for pub.dev
+      contents: read
     defaults:
       run:
         working-directory: server
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+
+      # Exchanges the GitHub OIDC token for pub.dev credentials.
       - uses: dart-lang/setup-dart@v1
-        with:
-          working-directory: server
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+
+      - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.22.2
+          flutter-version: 3.47.9
+
+      - name: Verify tag matches pubspec version
+        run: |
+          version=$(sed -nE 's/^version:[[:space:]]*([^[:space:]#]+).*/\1/p' pubspec.yaml)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match pubspec version v${version}"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
       - name: Publish
-        run: dart pub publish --force
-      - uses: actions/download-artifact@v4
-        with:
-         name: Android build
-      - name: Display structure of downloaded files
-        run: ls -R $GITHUB_WORKSPACE
-      - uses: actions/download-artifact@v4
-        with:
-          name: ios-build
-      - name: Display structure of downloaded files
-        run: ls -R $GITHUB_WORKSPACE
-      - uses: actions/download-artifact@v4
-        with:
-          name: macos-build
-      - name: Display structure of downloaded files
-        run: ls -R $GITHUB_WORKSPACE
-      - name: Upload Android Build to Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            ${{ github.workspace }}/app-debug.apk
-            ${{ github.workspace }}/ios.zip
-            ${{ github.workspace }}/macos.zip
-      - name: Update Flutter Driver with Version
-        run: |
-         TAG_NAME=$(curl -s "https://api.github.com/repos/AppiumTestDistribution/appium-flutter-server/tags" | grep -m 1 '"name"' | sed -E 's/.*"name": "([^"]+)".*/\1/') 
-         repo_owner="AppiumTestDistribution" 
-         repo_name="appium-flutter-integration-driver"  
-         event_type="server-update" 
-         service="Server to Driver"
-         version=$TAG_NAME
-          
-         curl -L \
-            -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer ${{ secrets.PAT }}" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/$repo_owner/$repo_name/dispatches \
-            -d "{\"event_type\": \"$event_type\", \"client_payload\": {\"service\": \"$service\", \"version\": \"$version\", \"unit\": false, \"integration\": true}}"
+        run: flutter pub publish --force

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:appium_flutter_server/src/exceptions/flutter_automation_error.dart';
+import 'package:arcus_flutter_server/src/exceptions/flutter_automation_error.dart';
 
 class StaleElementReferenceException extends FlutterAutomationException {
   StaleElementReferenceException(super.message);

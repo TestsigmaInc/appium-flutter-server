@@ -1,9 +1,9 @@
-import 'package:appium_flutter_server/src/exceptions/stale_element_reference_exception.dart';
-import 'package:appium_flutter_server/src/internal/flutter_element.dart';
-import 'package:appium_flutter_server/src/internal/flutter_finder_strategy.dart';
-import 'package:appium_flutter_server/src/internal/lru_cache.dart';
-import 'package:appium_flutter_server/src/logger.dart';
-import 'package:appium_flutter_server/src/utils/test_utils.dart';
+import 'package:arcus_flutter_server/src/exceptions/stale_element_reference_exception.dart';
+import 'package:arcus_flutter_server/src/internal/flutter_element.dart';
+import 'package:arcus_flutter_server/src/internal/flutter_finder_strategy.dart';
+import 'package:arcus_flutter_server/src/internal/lru_cache.dart';
+import 'package:arcus_flutter_server/src/logger.dart';
+import 'package:arcus_flutter_server/src/utils/test_utils.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:synchronized/extension.dart';
