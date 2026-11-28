@@ -36,7 +36,7 @@ Both routes use the normal server response: `{ "sessionId": ..., "value": ... }`
 ### 2.1 `GET /ts/recorder/about`
 
 ```json
-{ "recorderApi": 2, "serverVersion": "0.0.35+ts.1", "sessionId": "e1c2…", "platform": "android" }
+{ "recorderApi": 2, "serverVersion": "0.0.35", "sessionId": "e1c2…", "platform": "android" }
 ```
 
 - `sessionId` is `null` when there is no active session.
