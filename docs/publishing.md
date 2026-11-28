@@ -22,7 +22,10 @@ Nobody publishes from their own machine, and no secrets are stored in this repos
 
 3. **Merge to `main`** through a pull request as usual.
 
-4. **Tag the merge commit and push the tag:**
+4. **Create the tag** on `main`, using either the command line or the GitHub UI. The tag must be `v` followed
+   by the exact version in `pubspec.yaml`.
+
+   **Option A: command line**
 
    ```bash
    git checkout main && git pull
@@ -30,7 +33,15 @@ Nobody publishes from their own machine, and no secrets are stored in this repos
    git push origin v0.0.35+1
    ```
 
-   The tag must be `v` followed by the exact version in `pubspec.yaml`.
+   **Option B: GitHub UI (Releases)**
+
+   1. On the repository page, open **Releases → Draft a new release**.
+   2. In **Choose a tag**, type `v0.0.35+1` and select **Create new tag: v0.0.35+1 on publish**.
+   3. Set **Target** to `main`.
+   4. Set the title to `v0.0.35+1`. For the notes, paste the CHANGELOG entry or click **Generate release notes**.
+   5. Click **Publish release**. This creates the tag and starts the workflow.
+
+   **Save draft** does not create the tag, so nothing is published until you click **Publish release**.
 
 5. **Watch the run** in the repository's **Actions** tab ("Publish arcus_flutter_server to pub.dev"). If the
    `pub.dev` environment has required reviewers, approve the run when it asks. Once it finishes, the new
