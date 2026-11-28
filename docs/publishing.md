@@ -9,13 +9,13 @@ Nobody publishes from their own machine, and no secrets are stored in this repos
 1. **Bump the version** in `server/pubspec.yaml`:
 
    ```yaml
-   version: 0.0.35+1
+   version: 0.0.35+ts.1
    ```
 
 2. **Add a CHANGELOG entry** at the top of `server/CHANGELOG.md`:
 
    ```markdown
-   ## 0.0.35+1
+   ## 0.0.35+ts.1
 
    * Fix ...
    ```
@@ -29,16 +29,16 @@ Nobody publishes from their own machine, and no secrets are stored in this repos
 
    ```bash
    git checkout main && git pull
-   git tag v0.0.35+1
-   git push origin v0.0.35+1
+   git tag v0.0.35+ts.1
+   git push origin v0.0.35+ts.1
    ```
 
    **Option B: GitHub UI (Releases)**
 
    1. On the repository page, open **Releases → Draft a new release**.
-   2. In **Choose a tag**, type `v0.0.35+1` and select **Create new tag: v0.0.35+1 on publish**.
+   2. In **Choose a tag**, type `v0.0.35+ts.1` and select **Create new tag: v0.0.35+ts.1 on publish**.
    3. Set **Target** to `main`.
-   4. Set the title to `v0.0.35+1`. For the notes, paste the CHANGELOG entry or click **Generate release notes**.
+   4. Set the title to `v0.0.35+ts.1`. For the notes, paste the CHANGELOG entry or click **Generate release notes**.
    5. Click **Publish release**. This creates the tag and starts the workflow.
 
    **Save draft** does not create the tag, so nothing is published until you click **Publish release**.
@@ -56,14 +56,16 @@ is based on.
 | Version | Meaning |
 |---|---|
 | `0.0.35` | First release based on upstream 0.0.35 |
-| `0.0.35+1`, `0.0.35+2`, … | Our fixes and features on the same upstream base |
+| `0.0.35+ts.1`, `0.0.35+ts.2`, … | Our fixes and features on the same upstream base |
 | `0.0.36` | First release after merging upstream 0.0.36 |
 
 Rules:
 
-- **`+N` releases must be backward compatible.** Customers on `^0.0.35` get every `0.0.35+N` automatically.
+- **`+ts.N` releases must be backward compatible.** Customers on `^0.0.35` get every `0.0.35+ts.N` automatically.
   Hold breaking changes until the next upstream version bump.
-- **Published versions cannot be changed or deleted.** To fix a bad release, publish the next `+N`. You can
+- **Always use `+ts.N`, never a plain `+N`.** pub ranks a suffix starting with a letter above a numeric one, so
+  mixing the two breaks version order (`0.0.35+ts.1` would count as newer than `0.0.35+5`).
+- **Published versions cannot be changed or deleted.** To fix a bad release, publish the next `+ts.N`. You can
   [retract](https://dart.dev/tools/pub/publishing#retract) a version within 7 days so that new installs skip it.
 - **Keep `serverVersion` in sync.** `server/lib/src/runner.dart` has `const serverVersion = '...'`, which
   `/ts/recorder/about` reports. Update it to the same version.
@@ -113,5 +115,5 @@ These are already configured. They are listed here for reference, or in case the
 | `Tag vX does not match pubspec version vY` | The tag and `pubspec.yaml` disagree. Delete the tag (`git push --delete origin vX`), fix the version or the tag, and push again. |
 | pub.dev rejects the upload with an authentication error | The pub.dev settings above do not match: check the repository name, the tag pattern, and the environment name `pub.dev`. |
 | Job waits on "pub.dev" environment | It is waiting for a required reviewer, or the tag does not match the environment's `v*` tag rule. |
-| `Version X already exists` | That version was already published. Bump to the next `+N`. |
-| `flutter test` fails | Fix the tests on `main`, then delete and re-push the tag, or release the next `+N`. |
+| `Version X already exists` | That version was already published. Bump to the next `+ts.N`. |
+| `flutter test` fails | Fix the tests on `main`, then delete and re-push the tag, or release the next `+ts.N`. |
