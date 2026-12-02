@@ -9,7 +9,8 @@ import 'package:shelf/shelf.dart';
 
 // Increase this value only when the recorder response shape changes.
 // 2: the render_tree tunnel and ifNoneMatch.
-const recorderApiVersion = 2;
+// 3: page_source sends `lifecycle`, and does not wait for a frame while the app is paused or hidden.
+const recorderApiVersion = 3;
 
 // The about body. The HTTP route and the render_tree tunnel send the same body.
 Map<String, dynamic> aboutBody() => {
