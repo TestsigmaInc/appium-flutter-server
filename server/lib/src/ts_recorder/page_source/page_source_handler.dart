@@ -26,15 +26,22 @@ class PageSourceHandler extends RequestHandler {
 // Read the screen. The HTTP route and the render_tree tunnel send the same body.
 Future<Map<String, dynamic>> readPageSourceBody(
     {required int maxNodes, String? ifNoneMatch}) async {
-  await ElementHelper.pumpAndTrySettle();
   final WidgetTester tester = FlutterDriver.instance.tester;
+
+  // A pump waits for a frame. A paused or hidden app draws no frames (a native screen covers it), so the pump
+  // would never return. Read the last laid-out tree as it is then.
+  if (tester.binding.framesEnabled) {
+    await ElementHelper.pumpAndTrySettle();
+  }
 
   // A frame is still scheduled when an animation did not stop.
   final bool settled = !tester.binding.hasScheduledFrame;
 
-  final PageSource pageSource =
-      TreeWalker(screen: Screen.fromView(tester.view), maxNodes: maxNodes)
-          .walk(tester.binding.rootElement!);
+  final PageSource pageSource = TreeWalker(
+          screen: Screen.fromView(tester.view),
+          maxNodes: maxNodes,
+          lifecycle: tester.binding.lifecycleState)
+      .walk(tester.binding.rootElement!);
   return pageSourceBody(pageSource,
       settled: settled, ifNoneMatch: ifNoneMatch);
 }

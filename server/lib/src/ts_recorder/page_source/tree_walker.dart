@@ -15,11 +15,16 @@ class PageSource {
   final bool truncated;
   final bool hasPlatformViews;
 
+  // The app lifecycle at the read. Not "resumed" means a native screen, a system dialog or another app covers
+  // Flutter, so the client reads the native source instead. Null before the first lifecycle message.
+  final AppLifecycleState? lifecycle;
+
   PageSource(
       {required this.screen,
       required this.nodes,
       required this.truncated,
-      required this.hasPlatformViews});
+      required this.hasPlatformViews,
+      this.lifecycle});
 
   // FNV-1a 32-bit hash of the serialized nodes. The same screen gives the same hash.
   String get hash => _hashOf(nodes.map((node) => node.toJson()).toList());
@@ -32,14 +37,25 @@ class PageSource {
       "settled": settled,
       "truncated": truncated,
       "hasPlatformViews": hasPlatformViews,
+      "lifecycle": lifecycle?.name,
       "screen": screen.toJson(),
       "nodes": nodesJson,
     };
   }
 
-  static String _hashOf(List<Map<String, dynamic>> nodesJson) {
+  // A covered app gets another hash for the same nodes, so a client that sends ifNoneMatch sees the change.
+  // A resumed app keeps the hash of the nodes alone, the same as recorder API 2.
+  String _hashOf(List<Map<String, dynamic>> nodesJson) {
+    final bool covered =
+        lifecycle != null && lifecycle != AppLifecycleState.resumed;
+    return _fnv1a(covered
+        ? {"lifecycle": lifecycle!.name, "nodes": nodesJson}
+        : nodesJson);
+  }
+
+  static String _fnv1a(Object value) {
     int hash = 0x811c9dc5;
-    for (final int byte in utf8.encode(jsonEncode(nodesJson))) {
+    for (final int byte in utf8.encode(jsonEncode(value))) {
       hash ^= byte;
       hash = (hash * 0x01000193) & 0xffffffff;
     }
@@ -56,12 +72,14 @@ class TreeWalker {
 
   final Screen screen;
   final int maxNodes;
+  final AppLifecycleState? lifecycle;
 
   final List<_Box> _boxes = [];
   final List<_OverlayScope> _overlays = [];
   bool _hasPlatformViews = false;
 
-  TreeWalker({required this.screen, this.maxNodes = defaultMaxNodes});
+  TreeWalker(
+      {required this.screen, this.maxNodes = defaultMaxNodes, this.lifecycle});
 
   PageSource walk(Element rootElement) {
     final _Box root = _Box(Node(screen.rect, screen.rect), isRoot: true);
@@ -76,7 +94,8 @@ class TreeWalker {
         screen: screen,
         nodes: nodes,
         truncated: truncated,
-        hasPlatformViews: _hasPlatformViews);
+        hasPlatformViews: _hasPlatformViews,
+        lifecycle: lifecycle);
   }
 
   void _visit(Element element, _Context context) {
