@@ -1,7 +1,8 @@
-name: appium_flutter_server
-description: "Appium Flutter server using Integration Test package for testing Flutter apps with Appium"
-version: 0.0.34
-homepage: "https://github.com/AppiumTestDistribution/appium-flutter-server"
+name: arcus_flutter_server
+description: "Testsigma's fork of the Appium Flutter server. Drives Flutter apps from Appium via the integration_test package, with recorder support."
+version: 0.0.35
+repository: "https://github.com/TestsigmaInc/appium-flutter-server"
+issue_tracker: "https://github.com/TestsigmaInc/appium-flutter-server/issues"
 
 environment:
   sdk: ">=3.1.1 <4.0.0"

@@ -1,17 +1,17 @@
 import 'dart:io';
 
-import 'package:appium_flutter_server/src/driver.dart';
-import 'package:appium_flutter_server/src/exceptions/element_not_found_exception.dart';
-import 'package:appium_flutter_server/src/exceptions/flutter_automation_error.dart';
-import 'package:appium_flutter_server/src/internal/element_lookup_strategy.dart';
-import 'package:appium_flutter_server/src/internal/flutter_element.dart';
-import 'package:appium_flutter_server/src/logger.dart';
-import 'package:appium_flutter_server/src/models/api/drag_drop.dart';
-import 'package:appium_flutter_server/src/models/api/gesture.dart';
-import 'package:appium_flutter_server/src/models/api/find_element.dart';
-import 'package:appium_flutter_server/src/models/session.dart';
-import 'package:appium_flutter_server/src/utils/flutter_settings.dart';
-import 'package:appium_flutter_server/src/utils/ui_serialization/element_serializer.dart';
+import 'package:arcus_flutter_server/src/driver.dart';
+import 'package:arcus_flutter_server/src/exceptions/element_not_found_exception.dart';
+import 'package:arcus_flutter_server/src/exceptions/flutter_automation_error.dart';
+import 'package:arcus_flutter_server/src/internal/element_lookup_strategy.dart';
+import 'package:arcus_flutter_server/src/internal/flutter_element.dart';
+import 'package:arcus_flutter_server/src/logger.dart';
+import 'package:arcus_flutter_server/src/models/api/drag_drop.dart';
+import 'package:arcus_flutter_server/src/models/api/gesture.dart';
+import 'package:arcus_flutter_server/src/models/api/find_element.dart';
+import 'package:arcus_flutter_server/src/models/session.dart';
+import 'package:arcus_flutter_server/src/utils/flutter_settings.dart';
+import 'package:arcus_flutter_server/src/utils/ui_serialization/element_serializer.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -85,8 +85,17 @@ class ElementHelper {
       return true;
     }
     final WidgetTester tester = _getTester();
-    final widgetRect =
-        tester.getRect(find.byElementPredicate((e) => e == finderElement));
+    // ----- TESTSIGMA CHANGES START -----
+    // An offstage match (a DropdownButton keeps every item offstage) cannot be measured. Before, its throw
+    // failed the whole find, so no dropdown item could be found by text.
+    final Rect widgetRect;
+    try {
+      widgetRect =
+          tester.getRect(find.byElementPredicate((e) => e == finderElement));
+    } on FlutterError {
+      return false;
+    }
+    // ----- TESTSIGMA CHANGES END -----
 
     final allWidgets = tester.allWidgets.toList();
 

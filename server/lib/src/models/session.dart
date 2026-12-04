@@ -1,4 +1,4 @@
-import 'package:appium_flutter_server/src/internal/element_cache.dart';
+import 'package:arcus_flutter_server/src/internal/element_cache.dart';
 
 class Session {
   static const int MAX_CACHE_SIZE = 500;

@@ -1,5 +1,5 @@
-import 'package:appium_flutter_server/src/internal/widget_predicates.dart';
-import 'package:appium_flutter_server/src/models/api/find_element.dart';
+import 'package:arcus_flutter_server/src/internal/widget_predicates.dart';
+import 'package:arcus_flutter_server/src/models/api/find_element.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

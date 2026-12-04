@@ -1,7 +1,7 @@
-import 'package:appium_flutter_server/src/exceptions/no_driver_exception.dart';
-import 'package:appium_flutter_server/src/models/session.dart';
-import 'package:appium_flutter_server/src/utils/flutter_settings.dart';
-import 'package:appium_flutter_server/src/utils/test_utils.dart';
+import 'package:arcus_flutter_server/src/exceptions/no_driver_exception.dart';
+import 'package:arcus_flutter_server/src/models/session.dart';
+import 'package:arcus_flutter_server/src/utils/flutter_settings.dart';
+import 'package:arcus_flutter_server/src/utils/test_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';

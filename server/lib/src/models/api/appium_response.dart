@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:appium_flutter_server/src/exceptions/flutter_automation_error.dart';
-import 'package:appium_flutter_server/src/logger.dart';
-import 'package:appium_flutter_server/src/models/api/error.dart';
+import 'package:arcus_flutter_server/src/exceptions/flutter_automation_error.dart';
+import 'package:arcus_flutter_server/src/logger.dart';
+import 'package:arcus_flutter_server/src/models/api/error.dart';
 import 'package:shelf_plus/shelf_plus.dart';
 
 class AppiumResponse {
