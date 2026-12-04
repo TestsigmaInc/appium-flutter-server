@@ -1,10 +1,9 @@
 # arcus_flutter_server
 
-Testsigma's fork of [appium-flutter-server](https://github.com/AppiumTestDistribution/appium-flutter-server).
-It embeds an Appium-compatible HTTP server in a Flutter app through the `integration_test` package. Tests drive
-the app with the [Appium Flutter Integration Driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver).
+This is Testsigma's Flutter recorder package. It embeds an Appium-compatible HTTP server within a Flutter application, enabling test execution without relying on Flutter semantics.
 
-On top of upstream, this fork adds the Testsigma recorder endpoints (`/ts/recorder/...`).
+The following driver is required to enable communication between Appium and the HTTP server embedded within the Flutter application. [Appium Flutter Integration Driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver).
+
 
 ## Install
 
@@ -26,7 +25,7 @@ void main() {
 }
 ```
 
-Build the app against that target the same way as with the upstream package. See the
+For a detailed integration guide, we highly recommend following the
 [driver's usage guide](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver?tab=readme-ov-file#how-to-use-appium-flutter-integration-driver).
 
 ## Migrating from appium_flutter_server
